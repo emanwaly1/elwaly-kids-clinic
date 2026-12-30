@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>عيادة دكتور محمد عبد الباسط الوالي | ElWaly Kids Clinic - عيادة أطفال في كوم امبو</title>
+<meta name="claude:search" content="صفحة موقع لعيادة أطفال باللغة العربية، يحجز فيها الأهل موعد كشف أو متابعة أو تطعيم من خلال نموذج بسيط يفتح الواتساب برسالة جاهزة. بألوان شعار العيادة: أحمر وكحلي وبرتقالي على أبيض، مع شعار مرسوم لطبيب يشيل طفل. تشبه صفحات حجز العيادات ومواقع الأنشطة المحلية.">
+<meta name="description" content="عيادة دكتور محمد عبد الباسط الوالي لطب الأطفال في كوم امبو، حي الزهور، مستشفى الصعيد التخصصي. احجز كشف أو متابعة أو تطعيم لطفلك بسهولة على الواتساب، واعرف مواعيد العيادة والعنوان.">
+<meta name="keywords" content="ElWaly Kids Clinic, عيادة الوالي للأطفال, عيادة أطفال كوم امبو, دكتور أطفال كوم امبو, مستشفى الصعيد التخصصي, عيادة أطفال, دكتور أطفال, محمد عبد الباسط الوالي, حجز كشف أطفال, تطعيمات أطفال, حجز واتساب">
+<meta name="robots" content="index, follow">
+<!-- غيّري الرابط ده لرابط موقعك بعد النشر -->
+<link rel="canonical" href="https://YOUR-SITE-LINK/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:title" content="عيادة دكتور محمد عبد الباسط الوالي - عيادة أطفال">
+<meta property="og:description" content="احجز لطفلك كشف أو متابعة أو تطعيم بسهولة على الواتساب.">
+<meta property="og:url" content="https://YOUR-SITE-LINK/">
+<meta property="og:image" content="https://YOUR-SITE-LINK/og-image.png">
+<meta property="og:site_name" content="ElWaly Kids Clinic">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#021e43">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+
+<script>
+/* =========================================================
+   إعدادات العيادة: غيّري البيانات هنا بس، وكل الموقع هيتحدّث
+   ========================================================= */
+const CONFIG = {
+  clinicName: "عيادة دكتور محمد عبد الباسط الوالي",
+  englishName: "ElWaly Kids Clinic",
+  doctorName: "د. محمد عبد الباسط الوالي",
+  specialty: "طب الأطفال",
+
+  // رقم الواتساب بالصيغة الدولية من غير + ولا مسافات. مثال للصيغة: 2010xxxxxxxx
+  // لو سبتيه فاضي، الواتساب هيفتح ويطلب اختيار الشخص اللي هتتبعتله الرسالة
+  whatsapp: "201020720782",
+
+  // رقم التليفون للاتصال. مثال للصيغة: +2010xxxxxxxx (لو فاضي، زرار الاتصال يختفي)
+  phone: "01020720782",
+
+  // العنوان مكتوب
+  address: "كوم امبو، حي الزهور، مستشفى الصعيد التخصصي (الأمل سابقاً)",
+  city: "كوم امبو",
+
+  // رابط مكان العيادة على خرائط جوجل (افتحي المكان في Google Maps > مشاركة > نسخ الرابط)
+  mapsUrl: "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent("مستشفى الصعيد التخصصي كوم امبو"),
+
+  // اختياري: رابط الخريطة المدمجة (Google Maps > مشاركة > تضمين خريطة > انسخي الرابط اللي جوه src فقط)
+  mapEmbed: "",
+
+  // مواعيد العمل. مثال للصيغة: { days: "السبت إلى الخميس", time: "من 5 مساءً إلى 10 مساءً" }
+  // ⚠️ مواعيد مؤقتة كمثال، غيّريها بالمواعيد الحقيقية
+  hours: [
+    { days: "السبت إلى الخميس", time: "من 5 مساءً إلى 10 مساءً" },
+    { days: "الجمعة", time: "إجازة" }
+  ],
+
+  // فترات الحجز اللي تظهر في النموذج
+  periods: ["الصبح", "بعد الظهر", "بالليل"],
+
+  // أنواع الزيارة
+  reasons: ["كشف", "متابعة", "تطعيم", "استشارة"]
+};
+
+/* بيانات جوجل المنظمة (Schema.org) بتتعمل تلقائياً من الإعدادات */
+(function () {
+  const s = {
+    "@context": "https://schema.org",
+    "@type": "MedicalClinic",
+    "name": CONFIG.clinicName,
+    "alternateName": CONFIG.englishName,
+    "logo": new URL("logo.png", location.href).href,
+    "image": new URL("og-image.png", location.href).href,
+    "medicalSpecialty": "Pediatric",
+    "description": "عيادة أطفال - حجز ومتابعة على الواتساب",
+    "url": location.origin + location.pathname
+  };
+  if (CONFIG.phone) s.telephone = CONFIG.phone.replace(/^0/, "+20");
+  if (CONFIG.address) s.address = { "@type": "PostalAddress", "streetAddress": CONFIG.address, "addressLocality": CONFIG.city || "", "addressRegion": "أسوان", "addressCountry": "EG" };
+  if (CONFIG.mapsUrl) s.hasMap = CONFIG.mapsUrl;
+  const el = document.createElement("script");
+  el.type = "application/ld+json";
+  el.textContent = JSON.stringify(s);
+  document.head.appendChild(el);
+})();
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light dark;
+  --bg:light-dark(#ffffff,#0d1730);
+  --ink:light-dark(#021e43,#f3f1ec);
+  --soft:light-dark(#5a5f7a,#b9bccb);
+  --coral:#f70511;
+  --sun:#f7350f;
+  --navy:#021e43;
+  --sunpale:light-dark(#fff1ec,#1f2741);
+  --blue:light-dark(#021e43,#9fb3ff);
+  --card:light-dark(#ffffff,#16213d);
+  --line:light-dark(#f1dcd6,#2c3a5c);
+  --wa:#1faa59;
+}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Tajawal",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Lalezar","Tajawal",sans-serif;font-weight:400;line-height:1.2;margin:0}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 18px}
+
+/* شريط علوي */
+header.top{position:sticky;top:0;z-index:20;background:var(--navy);color:#fff;border-bottom:4px solid var(--coral)}
+header.top .wrap{display:flex;align-items:center;gap:12px;min-height:60px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font-family:"Lalezar",sans-serif;font-size:20px;text-decoration:none;margin-inline-end:auto}
+.logo img{flex:none;width:42px;height:42px;border-radius:50%;background:#fff;object-fit:cover}
+nav a{color:#fff;text-decoration:none;font-weight:500;padding:8px 6px}
+nav{display:flex;gap:6px;flex-wrap:wrap}
+@media(max-width:700px){nav{display:none}}
+
+/* الواجهة */
+.hero{background:#fff;color:var(--navy);padding:24px 0 56px;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;width:min(70vw,620px);aspect-ratio:1;inset-inline-start:-18%;top:-30%;border-radius:50%;box-shadow:inset 46px 0 0 var(--coral);opacity:.08;pointer-events:none}
+.hero::after{content:"";position:absolute;inset-inline:0;bottom:0;height:8px;background:linear-gradient(90deg,var(--coral) 0 50%,var(--navy) 50%)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:center}
+.hero h1{font-size:clamp(34px,6vw,56px)}
+.hero .en{font:700 15px "Tajawal",sans-serif;color:var(--sun);letter-spacing:.02em;margin:0 0 6px}
+.hero p.lead{font-size:clamp(17px,2.2vw,20px);margin:14px 0 22px;max-width:34ch;color:#3b4766}
+.cta{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 22px;border-radius:999px;border:0;font:700 17px "Tajawal",sans-serif;text-decoration:none;cursor:pointer}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.btn-sun{background:var(--sun);color:#fff}
+.btn-ghost{background:transparent;color:var(--navy);border:2px solid var(--navy)}
+.btn-wa{background:var(--wa);color:#fff}
+.btn-blue{background:var(--blue);color:#fff}
+.art{width:100%;max-width:440px;height:auto;justify-self:center;display:block}
+@media(max-width:820px){.hero .wrap{grid-template-columns:1fr;text-align:center}.hero .cta{justify-content:center}.hero p.lead{margin-inline:auto}.art{max-width:290px;order:-1}}
+
+/* أقسام */
+section{padding:56px 0}
+.sec-title{font-size:clamp(28px,4.4vw,42px);margin-bottom:8px}
+.sec-sub{color:var(--soft);margin:0 0 26px}
+
+/* الحجز */
+#book .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:28px;align-items:start}
+@media(max-width:860px){#book .wrap{grid-template-columns:1fr}}
+form{background:var(--card);border:2px solid var(--line);border-radius:28px;padding:22px}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+@media(max-width:520px){.grid2{grid-template-columns:1fr}}
+label{display:block;font-weight:700;margin-bottom:6px}
+.field{margin-bottom:14px}
+input,select,textarea{width:100%;min-height:50px;padding:10px 14px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:16px "Tajawal",sans-serif}
+textarea{min-height:90px;resize:vertical}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips input{position:absolute;opacity:0;width:1px;height:1px}
+.chips label{margin:0;font-weight:500;min-height:46px;display:inline-flex;align-items:center;padding:0 18px;border-radius:999px;border:2px solid var(--line);cursor:pointer;background:var(--bg)}
+.chips input:checked+label{background:var(--sun);border-color:var(--sun);color:#fff;font-weight:700}
+.chips input:focus-visible+label{outline:3px solid var(--blue);outline-offset:2px}
+.hint{font-size:14px;color:var(--soft);margin-top:4px}
+.err{color:#d23b2b;font-size:14px;margin-top:4px;display:none}
+.field.bad .err{display:block}
+.field.bad input,.field.bad select{border-color:#d23b2b}
+form .btn{width:100%;margin-top:6px}
+
+.steps{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.steps li{display:flex;gap:14px;align-items:flex-start;background:var(--sunpale);border-radius:20px;padding:16px}
+.steps b.n{flex:none;width:38px;height:38px;border-radius:50%;background:var(--coral);color:#fff;display:grid;place-items:center;font-size:18px}
+.steps h3{font-size:21px;margin-bottom:2px}
+.steps p{margin:0;color:var(--soft);font-size:15px}
+
+/* نافذة التأكيد */
+dialog{border:0;border-radius:28px;padding:0;max-width:520px;width:calc(100% - 28px);background:var(--card);color:var(--ink)}
+dialog::backdrop{background:rgb(20 24 38/.55)}
+.dlg{padding:24px}
+.dlg h3{font-size:26px;margin-bottom:8px}
+.preview{white-space:pre-wrap;background:var(--sunpale);border-radius:16px;padding:14px;font-size:15px;margin:12px 0 18px;max-height:42vh;overflow:auto}
+.dlg .row{display:flex;gap:10px;flex-wrap:wrap}
+.dlg .row .btn{flex:1 1 180px}
+.btn-plain{background:transparent;color:var(--ink);border:2px solid var(--line)}
+
+/* المتابعة */
+#follow{background:var(--sunpale)}
+#follow .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:28px;align-items:center}
+@media(max-width:860px){#follow .wrap{grid-template-columns:1fr}}
+#follow ul{padding-inline-start:20px;margin:0;color:var(--soft)}
+
+/* الخدمات */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.card{border-radius:24px;padding:22px;background:var(--card);border:2px solid var(--line)}
+.card .ic{width:54px;height:54px;border-radius:18px;display:grid;place-items:center;margin-bottom:12px}
+.card h3{font-size:22px;margin-bottom:4px}
+.card p{margin:0 0 12px;color:var(--soft);font-size:15px}
+.card a{color:var(--blue);font-weight:700;text-decoration:none}
+
+/* المواعيد والمكان */
+#visit .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
+@media(max-width:860px){#visit .wrap{grid-template-columns:1fr}}
+.box{background:var(--card);border:2px solid var(--line);border-radius:24px;padding:22px}
+.box h3{font-size:24px;margin-bottom:12px}
+.hrs{display:grid;gap:8px}
+.hrs div{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:10px 0;border-bottom:1px dashed var(--line)}
+.blank{color:var(--soft);font-style:italic}
+.map{margin-top:14px;border-radius:18px;overflow:hidden;aspect-ratio:16/10;background:var(--sunpale);display:grid;place-items:center;color:var(--soft)}
+.map iframe{border:0;width:100%;height:100%}
+.contact{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+
+footer{background:var(--navy);border-top:6px solid var(--coral);color:#e9e7f3;padding:30px 0 90px;font-size:15px}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+footer img{width:64px;height:64px;border-radius:50%;background:#fff;object-fit:cover;vertical-align:middle;margin-inline-end:12px}
+footer small{color:#b5b8cc}
+
+/* زرار الواتساب العائم */
+.fab{position:fixed;inset-inline-start:18px;bottom:18px;z-index:30;width:60px;height:60px;border-radius:50%;background:var(--wa);display:grid;place-items:center;box-shadow:0 8px 24px rgb(0 0 0/.25)}
+.demo-note{font-size:13px;color:var(--soft);text-align:center;margin:10px 0 0}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="الصفحة الرئيسية">
+      <img src="icon-192.png" alt="" width="42" height="42">
+      <span data-c="doctorName">د. محمد عبد الباسط الوالي</span>
+    </a>
+    <nav aria-label="أقسام الموقع">
+      <a href="#book">احجز</a><a href="#follow">متابعة</a><a href="#services">الخدمات</a><a href="#visit">المواعيد والعنوان</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <p class="en" dir="ltr">ElWaly Kids Clinic</p>
+      <h1><span data-c="clinicName">عيادة دكتور محمد عبد الباسط الوالي</span></h1>
+      <p class="lead">عيادة أطفال في كوم امبو. احجز لطفلك كشف أو متابعة أو تطعيم في دقيقة، والحجز بيوصل للعيادة على الواتساب.</p>
+      <div class="cta">
+        <a class="btn btn-sun" href="#book">احجز موعد</a>
+        <a class="btn btn-ghost" href="#follow">متابعة حالة</a>
+      </div>
+    </div>
+    <img class="art" src="logo.png" width="686" height="700" alt="شعار عيادة الوالي للأطفال ElWaly Kids Clinic">
+  </div>
+</section>
+
+<section id="book">
+  <div class="wrap">
+    <div>
+      <h2 class="sec-title">احجز موعد لطفلك</h2>
+      <p class="sec-sub">املا البيانات ودوس "ابعت الحجز"، هيتفتحلك الواتساب برسالة جاهزة للعيادة، وتبعتها بضغطة واحدة.</p>
+      <form id="bookForm" novalidate>
+        <div class="grid2">
+          <div class="field">
+            <label for="child">اسم الطفل</label>
+            <input id="child" name="child" autocomplete="off" required>
+            <div class="err">اكتب اسم الطفل</div>
+          </div>
+          <div class="field">
+            <label for="age">سن الطفل</label>
+            <input id="age" name="age" placeholder="مثلاً: سنتين و٣ شهور" required>
+            <div class="err">اكتب سن الطفل</div>
+          </div>
+        </div>
+        <div class="grid2">
+          <div class="field">
+            <label for="parent">اسم ولي الأمر</label>
+            <input id="parent" name="parent" autocomplete="name">
+          </div>
+          <div class="field">
+            <label for="pphone">رقم موبايل ولي الأمر</label>
+            <input id="pphone" name="pphone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" required>
+            <div class="err">اكتب رقم موبايل صحيح</div>
+          </div>
+        </div>
+        <div class="field">
+          <span id="reasonLbl" style="display:block;font-weight:700;margin-bottom:6px">نوع الزيارة</span>
+          <div class="chips" id="reasons" role="radiogroup" aria-labelledby="reasonLbl"></div>
+        </div>
+        <div class="grid2">
+          <div class="field">
+            <label for="day">اليوم المناسب</label>
+            <input id="day" name="day" type="date" required>
+            <div class="err">اختار اليوم</div>
+          </div>
+          <div class="field">
+            <label for="period">الوقت المناسب</label>
+            <select id="period" name="period"></select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="notes">ملاحظات (اختياري)</label>
+          <textarea id="notes" name="notes" placeholder="أي حاجة حابب الدكتور يعرفها قبل الزيارة"></textarea>
+        </div>
+        <button class="btn btn-wa" type="submit">
+          <svg width="22" height="22" viewBox="0 0 32 32" aria-hidden="true"><path fill="#fff" d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.3.6 4.5 1.8 6.4L3 29l7.2-1.9c1.8 1 3.8 1.5 5.8 1.5 7 0 12.7-5.7 12.7-12.6S23 3 16 3zm0 23.1c-1.9 0-3.7-.5-5.3-1.5l-.4-.2-4.3 1.1 1.1-4.1-.3-.4c-1.1-1.7-1.6-3.6-1.6-5.5C5.2 9.7 10 5 16 5s10.8 4.7 10.8 10.6S21.9 26.1 16 26.1zm5.9-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1c-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2s0-.5.1-.6l.5-.6c.2-.2.2-.3.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4s-1.2 1.1-1.2 2.7 1.2 3.1 1.3 3.3c.2.2 2.3 3.5 5.6 4.9 2.8 1.1 3.3.9 3.9.8.6-.1 1.9-.8 2.2-1.5s.3-1.4.2-1.5c-.1-.2-.3-.3-.6-.4z"/></svg>
+          ابعت الحجز على الواتساب
+        </button>
+        <p class="demo-note" id="demoNote" hidden>رقم واتساب العيادة لسه متضافش، فالواتساب هيطلب منك تختار الشخص اللي هتبعتله.</p>
+      </form>
+    </div>
+    <ol class="steps" aria-label="خطوات الحجز">
+      <li><b class="n">١</b><div><h3>املا البيانات</h3><p>اسم الطفل وسنه ورقمك واليوم اللي يناسبك.</p></div></li>
+      <li><b class="n">٢</b><div><h3>ابعت على الواتساب</h3><p>الرسالة بتتكتب لوحدها، انت بس تدوس إرسال.</p></div></li>
+      <li><b class="n">٣</b><div><h3>استنى التأكيد</h3><p>العيادة بترد عليك على نفس المحادثة بتأكيد الموعد.</p></div></li>
+    </ol>
+  </div>
+</section>
+
+<section id="follow">
+  <div class="wrap">
+    <div>
+      <h2 class="sec-title">متابعة بعد الكشف</h2>
+      <p class="sec-sub">لو طفلك اتكشف قبل كده وعندك سؤال أو عايز تطمّن، ابعت للعيادة رسالة متابعة.</p>
+      <ul>
+        <li>اسأل عن العلاج أو الجرعات اللي الدكتور كتبها</li>
+        <li>بلّغ عن تحسن الحالة أو أي جديد</li>
+        <li>اسأل عن ميعاد التطعيم الجاي</li>
+      </ul>
+    </div>
+    <form id="followForm" novalidate>
+      <div class="grid2">
+        <div class="field">
+          <label for="fchild">اسم الطفل</label>
+          <input id="fchild" name="fchild" autocomplete="off" required>
+          <div class="err">اكتب اسم الطفل</div>
+        </div>
+        <div class="field">
+          <label for="fdate">تاريخ آخر كشف (لو فاكره)</label>
+          <input id="fdate" name="fdate" type="date">
+        </div>
+      </div>
+      <div class="field">
+        <label for="fmsg">رسالتك</label>
+        <textarea id="fmsg" name="fmsg" required placeholder="اكتب سؤالك أو التحديث عن حالة الطفل"></textarea>
+        <div class="err">اكتب رسالتك</div>
+      </div>
+      <button class="btn btn-blue" type="submit">ابعت رسالة المتابعة على الواتساب</button>
+    </form>
+  </div>
+</section>
+
+<section id="services">
+  <div class="wrap">
+    <h2 class="sec-title">بنقدر نساعدك في إيه</h2>
+    <p class="sec-sub">اختار نوع الزيارة وابدأ الحجز على طول.</p>
+    <div class="cards" id="cards"></div>
+  </div>
+</section>
+
+<section id="visit">
+  <div class="wrap">
+    <div class="box">
+      <h3>مواعيد العيادة</h3>
+      <div class="hrs" id="hrs"></div>
+    </div>
+    <div class="box">
+      <h3>العنوان</h3>
+      <p id="addr" style="margin:0"></p>
+      <div class="map" id="map"></div>
+      <div class="contact" id="contact"></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><img src="icon-192.png" alt="" width="64" height="64"><strong data-c="clinicName">عيادة دكتور محمد عبد الباسط الوالي</strong><br><small>عيادة أطفال · الحجز والمتابعة على الواتساب</small></div>
+    <small>في الحالات الطارئة توجّه لأقرب طوارئ أو اتصل بالإسعاف 123</small>
+  </div>
+</footer>
+
+<a class="fab" id="fab" href="#" target="_blank" rel="noopener" aria-label="كلّم العيادة على الواتساب">
+  <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path fill="#fff" d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.3.6 4.5 1.8 6.4L3 29l7.2-1.9c1.8 1 3.8 1.5 5.8 1.5 7 0 12.7-5.7 12.7-12.6S23 3 16 3zm0 23.1c-1.9 0-3.7-.5-5.3-1.5l-.4-.2-4.3 1.1 1.1-4.1-.3-.4c-1.1-1.7-1.6-3.6-1.6-5.5C5.2 9.7 10 5 16 5s10.8 4.7 10.8 10.6S21.9 26.1 16 26.1zm5.9-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1c-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2s0-.5.1-.6l.5-.6c.2-.2.2-.3.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4s-1.2 1.1-1.2 2.7 1.2 3.1 1.3 3.3c.2.2 2.3 3.5 5.6 4.9 2.8 1.1 3.3.9 3.9.8.6-.1 1.9-.8 2.2-1.5s.3-1.4.2-1.5c-.1-.2-.3-.3-.6-.4z"/></svg>
+</a>
+
+<dialog id="dlg" aria-labelledby="dlgT">
+  <div class="dlg">
+    <h3 id="dlgT">رسالتك جاهزة</h3>
+    <p style="margin:0;color:var(--soft)">راجع الرسالة، وبعدين دوس الزرار الأخضر وابعتها من الواتساب.</p>
+    <div class="preview" id="pv"></div>
+    <div class="row">
+      <a class="btn btn-wa" id="waGo" href="#" target="_blank" rel="noopener">افتح الواتساب وابعت</a>
+      <button class="btn btn-plain" type="button" id="dlgClose">تعديل البيانات</button>
+    </div>
+  </div>
+</dialog>
+
+<script>
+{
+  const C = CONFIG, $ = id => document.getElementById(id);
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const wa = text => "https://wa.me/" + (C.whatsapp ? C.whatsapp.replace(/\D/g, "") : "") + "?text=" + encodeURIComponent(text);
+
+  document.querySelectorAll("[data-c]").forEach(e => { e.textContent = C[e.dataset.c]; });
+  if (!C.whatsapp) $("demoNote").hidden = false;
+
+  // أنواع الزيارة
+  $("reasons").innerHTML = C.reasons.map((r, i) =>
+    `<input type="radio" name="reason" id="r${i}" value="${esc(r)}"${i ? "" : " checked"}><label for="r${i}">${esc(r)}</label>`).join("");
+  $("period").innerHTML = C.periods.map(p => `<option>${esc(p)}</option>`).join("");
+
+  // أقل تاريخ = النهارده (بالتوقيت المحلي)
+  const d = new Date(), today = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+  $("day").min = today; $("fdate").max = today;
+  const niceDate = v => { if (!v) return ""; const [y, m, dd] = v.split("-").map(Number); return new Date(y, m - 1, dd).toLocaleDateString("ar-EG", { weekday: "long", day: "numeric", month: "long" }); };
+
+  // كروت الخدمات
+  const svc = [
+    ["كشف", "كشف عام على الطفل وتقييم حالته.", "#ffe3da", "M12 4v6a6 6 0 0 0 12 0V4M18 16v6a6 6 0 0 0 12 0v-3"],
+    ["متابعة", "زيارة متابعة بعد كشف سابق أو علاج.", "#ffd2cf", "M6 20l6 6 14-16"],
+    ["تطعيم", "مواعيد التطعيمات حسب سن الطفل.", "#d5def0", "M8 26l6-6M14 20l10-10 4 4-10 10zM22 8l6 6"],
+    ["استشارة", "سؤال عن تغذية أو نمو أو أي قلق عندك.", "#c9f0d8", "M6 8h22v14H14l-6 5v-5H6z"]
+  ];
+  $("cards").innerHTML = svc.filter(s => C.reasons.includes(s[0])).map(s =>
+    `<div class="card"><div class="ic" style="background:${s[2]}"><svg width="30" height="30" viewBox="0 0 34 32" fill="none" stroke="#021e43" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${s[3]}"/></svg></div><h3>${esc(s[0])}</h3><p>${esc(s[1])}</p><a href="#book" data-r="${esc(s[0])}">احجز ${esc(s[0])} ←</a></div>`).join("");
+  $("cards").addEventListener("click", e => {
+    const a = e.target.closest("a[data-r]"); if (!a) return;
+    const i = C.reasons.indexOf(a.dataset.r); if (i > -1) $("r" + i).checked = true;
+  });
+
+  // المواعيد
+  $("hrs").innerHTML = C.hours.length
+    ? C.hours.map(h => `<div><strong>${esc(h.days)}</strong><span>${esc(h.time)}</span></div>`).join("")
+    : `<div><span class="blank">المواعيد هتتضاف هنا قريب</span></div>`;
+
+  // العنوان والخريطة والاتصال
+  $("addr").innerHTML = C.address ? esc(C.address) : `<span class="blank">العنوان هيتضاف هنا قريب</span>`;
+  if (C.mapEmbed) $("map").innerHTML = `<iframe src="${esc(C.mapEmbed)}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="خريطة العيادة"></iframe>`;
+  else if (C.mapsUrl) $("map").innerHTML = `<a class="btn btn-blue" href="${esc(C.mapsUrl)}" target="_blank" rel="noopener">شوف المكان على خرائط جوجل</a>`;
+  else $("map").innerHTML = `<span>مكان الخريطة</span>`;
+  let ct = `<a class="btn btn-wa" href="${esc(wa("السلام عليكم، عندي استفسار للعيادة"))}" target="_blank" rel="noopener">واتساب</a>`;
+  if (C.phone) ct += `<a class="btn btn-sun" href="tel:${esc(C.phone.replace(/[^\d+]/g, ""))}">اتصل: <span dir="ltr">${esc(C.phone)}</span></a>`;
+  if (C.mapsUrl && C.mapEmbed) ct += `<a class="btn btn-plain" href="${esc(C.mapsUrl)}" target="_blank" rel="noopener">افتح على الخريطة</a>`;
+  $("contact").innerHTML = ct;
+  $("fab").href = wa("السلام عليكم، عندي استفسار للعيادة");
+
+  // التحقق
+  const check = (form, rules) => {
+    let ok = true;
+    rules.forEach(([id, test]) => {
+      const f = $(id).closest(".field"), good = test($(id).value.trim());
+      f.classList.toggle("bad", !good); if (!good && ok) { $(id).focus(); ok = false; }
+    });
+    return ok;
+  };
+
+  const dlg = $("dlg");
+  const show = msg => {
+    $("pv").textContent = msg; $("waGo").href = wa(msg);
+    if (dlg.showModal) dlg.showModal(); else location.href = wa(msg);
+  };
+  $("dlgClose").addEventListener("click", () => dlg.close());
+  $("waGo").addEventListener("click", () => setTimeout(() => dlg.close(), 300));
+
+  $("bookForm").addEventListener("submit", e => {
+    e.preventDefault();
+    if (!check(e.target, [["child", v => v.length > 1], ["age", v => v.length > 0], ["pphone", v => v.replace(/\D/g, "").length >= 8], ["day", v => !!v]])) return;
+    const reason = (document.querySelector('input[name="reason"]:checked') || {}).value || "";
+    const lines = [
+      "السلام عليكم، عايز أحجز موعد في " + C.clinicName,
+      "",
+      "نوع الزيارة: " + reason,
+      "اسم الطفل: " + $("child").value.trim(),
+      "السن: " + $("age").value.trim(),
+      $("parent").value.trim() ? "ولي الأمر: " + $("parent").value.trim() : "",
+      "رقم الموبايل: " + $("pphone").value.trim(),
+      "اليوم: " + niceDate($("day").value),
+      "الوقت: " + $("period").value,
+      $("notes").value.trim() ? "ملاحظات: " + $("notes").value.trim() : ""
+    ].filter((l, i) => l || i === 1);
+    show(lines.join("\n"));
+  });
+
+  $("followForm").addEventListener("submit", e => {
+    e.preventDefault();
+    if (!check(e.target, [["fchild", v => v.length > 1], ["fmsg", v => v.length > 1]])) return;
+    const lines = [
+      "السلام عليكم، رسالة متابعة لـ " + C.clinicName,
+      "",
+      "اسم الطفل: " + $("fchild").value.trim(),
+      $("fdate").value ? "آخر كشف: " + niceDate($("fdate").value) : "",
+      "الرسالة: " + $("fmsg").value.trim()
+    ].filter((l, i) => l || i === 1);
+    show(lines.join("\n"));
+  });
+
+  document.querySelectorAll("input,textarea").forEach(el => el.addEventListener("input", () => el.closest(".field")?.classList.remove("bad")));
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
